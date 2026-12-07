@@ -88,6 +88,7 @@ terraform {
 
 provider "fastly" {
   # To use the FASTLY_API_KEY environment variable instead, leave out api_key.
+  # When api_key is set, the provider ignores FASTLY_API_KEY.
   api_key = "FASTLY_API_TOKEN"
 }
 
@@ -96,9 +97,11 @@ module "fingerprint_fastly_compute_integration" {
   version            = "~> 2.0"
   integration_domain = "metrics.yourwebsite.com"
   service_id         = "EMPTY_FASTLY_COMPUTE_SERVICE_ID"
-  region             = "us"
+  region             = "us" # or "eu" or "ap"
 }
 ```
+
+Set `region` to the region of your Fingerprint workspace. Without it, requests from EU and AP workspaces go to the US API, get rejected, and the JavaScript agent falls back to calling Fingerprint directly.
 
 For step-by-step instructions and the full list of variables, see [Deploy Fastly Compute Proxy Integration with Terraform](https://docs.fingerprint.com/docs/deploy-fastly-compute-using-terraform). If you use v1 of the module, see [Migrate the Fastly Compute Terraform module from v1 to v2](https://docs.fingerprint.com/docs/fastly-compute-terraform-module-v1-to-v2-migration-guide).
 
