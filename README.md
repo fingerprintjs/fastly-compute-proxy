@@ -71,39 +71,9 @@ See the [Fastly Compute proxy integration guide](https://docs.fingerprint.com/do
 
 ## Deploying with Terraform
 
-You can also deploy the integration with the [Fingerprint Fastly Compute Terraform module](https://github.com/fingerprintjs/terraform-fastly-compute-fingerprint-proxy-integration). The module uploads the package from the releases of this repository to your empty Compute service, adds the `fingerprint` backend, and creates the Secret store. You still need to create the empty Compute service first and add `PROXY_SECRET` to the Secret store after the first deploy. Each `terraform apply` updates the service to the newest release within the version line the module supports, currently v0.4.x.
+You can also deploy the integration with the [Fingerprint Fastly Compute Terraform module](https://github.com/fingerprintjs/terraform-fastly-compute-fingerprint-proxy-integration). Each `terraform apply` updates your service to the newest compatible release of this repository. You still create the empty Compute service yourself, import it with `terraform import` before the first apply, and add `PROXY_SECRET` to the Secret store after it.
 
-The module uses the `fastly` provider from your configuration, so configure the provider with your Fastly API token:
-
-```terraform
-terraform {
-  required_version = ">=1.5"
-  required_providers {
-    fastly = {
-      source  = "fastly/fastly"
-      version = ">= 7.1.0"
-    }
-  }
-}
-
-provider "fastly" {
-  # To use the FASTLY_API_KEY environment variable instead, leave out api_key.
-  # When api_key is set, the provider ignores FASTLY_API_KEY.
-  api_key = "FASTLY_API_TOKEN"
-}
-
-module "fingerprint_fastly_compute_integration" {
-  source             = "fingerprintjs/compute-fingerprint-proxy-integration/fastly"
-  version            = "~> 2.0"
-  integration_domain = "metrics.yourwebsite.com"
-  service_id         = "EMPTY_FASTLY_COMPUTE_SERVICE_ID"
-  region             = "us" # or "eu" or "ap"
-}
-```
-
-Set `region` to the region of your Fingerprint workspace. Without it, requests from EU and AP workspaces go to the US API, get rejected, and the JavaScript agent falls back to calling Fingerprint directly.
-
-For step-by-step instructions and the full list of variables, see [Deploy Fastly Compute Proxy Integration with Terraform](https://docs.fingerprint.com/docs/deploy-fastly-compute-using-terraform). If you use v1 of the module, see [Migrate the Fastly Compute Terraform module from v1 to v2](https://docs.fingerprint.com/docs/fastly-compute-terraform-module-v1-to-v2-migration-guide).
+For the install steps and the full list of variables, see the [module README](https://github.com/fingerprintjs/terraform-fastly-compute-fingerprint-proxy-integration#how-to-install) or [Deploy Fastly Compute Proxy Integration with Terraform](https://docs.fingerprint.com/docs/deploy-fastly-compute-using-terraform). If you use v1 of the module, see [Migrate the Fastly Compute Terraform module from v1 to v2](https://docs.fingerprint.com/docs/fastly-compute-terraform-module-v1-to-v2-migration-guide).
 
 ## Feedback and support
 
