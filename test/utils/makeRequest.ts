@@ -6,6 +6,7 @@ export const makeRequest = (url: URL, init?: RequestInit): FetchEvent => {
     waitUntil() {},
     respondWith(): void {},
     sendEarlyHints(): void {},
+    handoffRequest(): void {},
   }
 }
 
@@ -37,6 +38,7 @@ const mockClientInfo: ClientInfo = {
   tlsJA3MD5: 'test',
   tlsJA4: 'test',
   tlsProtocol: 'test',
+  tlsClientSNI: null,
   tlsCipherOpensslName: 'test',
   h2Fingerprint: 'test',
   ohFingerprint: 'test',

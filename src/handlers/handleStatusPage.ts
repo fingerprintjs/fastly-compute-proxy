@@ -32,7 +32,7 @@ function buildHeaders(styleNonce: string): Headers {
 }
 
 function createVersionElement(): string {
-  const fastlyServiceVersion = env('FASTLY_SERVICE_VERSION')
+  const fastlyServiceVersion = String(env('FASTLY_SERVICE_VERSION'))
   let result = ''
   result += '<ul>'
   result += `
