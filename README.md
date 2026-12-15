@@ -69,6 +69,12 @@ This is a quick overview of the installation setup. For detailed step-by-step in
 
 See the [Fastly Compute proxy integration guide](https://docs.fingerprint.com/docs/fastly-compute-proxy-integration#step-3-configure-the-fingerprint-client-agent-to-use-your-service) in our documentation for more details.
 
+## Deploying with Terraform
+
+You can also deploy the integration with the [Fingerprint Fastly Compute Terraform module](https://github.com/fingerprintjs/terraform-fastly-compute-fingerprint-proxy-integration). Each `terraform apply` updates your service to the newest compatible release of this repository. You still create the empty Compute service yourself, import it with `terraform import` before the first apply, and add `PROXY_SECRET` to the Secret store after it.
+
+For the install steps and the full list of variables, see the [module README](https://github.com/fingerprintjs/terraform-fastly-compute-fingerprint-proxy-integration#how-to-install) or [Deploy Fastly Compute Proxy Integration with Terraform](https://docs.fingerprint.com/docs/deploy-fastly-compute-using-terraform). If you use v1 of the module, see [Migrate the Fastly Compute Terraform module from v1 to v2](https://docs.fingerprint.com/docs/fastly-compute-terraform-module-v1-to-v2-migration-guide).
+
 ## Feedback and support
 
 Please reach out to our [Customer Success team](https://fingerprint.com/support/) if run into any issues with the integration.
