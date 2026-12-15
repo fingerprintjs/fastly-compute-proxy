@@ -1,3 +1,9 @@
+## 0.4.3
+
+### Patch Changes
+
+- **Security:** Upgrade `@fastly/js-compute` from 3.43 to 4.4 to address a vulnerability reported by Fastly in versions below 4.4.0. The built WASM artifact is now AOT-compiled by default. Existing deployments are strongly recommended to update to this version. ([4ecaf20](https://github.com/fingerprintjs/fastly-compute-proxy/commit/4ecaf209b6b9e240e29b77c905bc6831b14d0abc))
+
 ## 0.4.2
 
 ### Patch Changes
