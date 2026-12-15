@@ -3,7 +3,7 @@ import { ConfigStore } from 'fastly:config-store'
 import { SecretStore } from 'fastly:secret-store'
 
 export function getNamesForStores() {
-  const serviceId = env('FASTLY_SERVICE_ID')
+  const serviceId = String(env('FASTLY_SERVICE_ID'))
   const storeNamePrefix = String(process.env.STORE_NAME_PREFIX)
   const configStoreName = `${storeNamePrefix}_Config_Store_${serviceId}`
   const secretStoreName = `${storeNamePrefix}_Secret_Store_${serviceId}`

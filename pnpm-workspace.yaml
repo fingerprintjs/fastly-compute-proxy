@@ -1,3 +1,4 @@
 allowBuilds:
+  '@fastly/js-compute': true
   esbuild: true
   unrs-resolver: true

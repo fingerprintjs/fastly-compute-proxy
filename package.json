@@ -34,7 +34,7 @@
     "typescript-eslint": "^8.63.0"
   },
   "dependencies": {
-    "@fastly/js-compute": "^3.43.1",
+    "@fastly/js-compute": "^4.4.2",
     "cookie": "0.7.0"
   },
   "scripts": {
